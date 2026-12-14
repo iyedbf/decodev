@@ -1,26 +1,306 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Design system — Décor et Développement
+   Palette inspirée des agences d'architecture : ivoire, sable, espresso.
+------------------------------------------------------------------- */
+@theme {
+  --color-ivory: #f8f7f4;
+  --color-paper: #fdfcfa;
+  --color-sand: #eae4da;
+  --color-sand-deep: #ddd3c4;
+  --color-linen: #f2eee7;
+  --color-taupe: #a39385;
+  --color-bronze: #9a7b5f;
+  --color-bronze-dark: #7d6249;
+  --color-stone: #85817b;
+  --color-ink: #242424;
+  --color-espresso: #2e2622;
+  --color-espresso-soft: #3b312c;
+  --color-line: rgb(36 36 36 / 0.12);
+  --color-success: #4f6b4a;
+  --color-danger: #a1453a;
+  --color-warning: #b07d2c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade-up: fade-up 0.9s var(--ease-out-soft) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    @apply bg-espresso text-sand;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-espresso;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  img {
+    @apply select-none;
+  }
+  /* Évite qu'un contenu large (défilement horizontal, tableaux) n'élargisse une colonne de grille. */
+  .grid > * {
+    min-width: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.68rem] font-semibold tracking-[0.32em] text-stone uppercase;
+  }
+
+  /* Titre éditorial : capitales serif + mot d'accent en italique */
+  .display-title {
+    @apply font-display font-medium tracking-[-0.01em] text-espresso uppercase;
+    line-height: 0.98;
+  }
+  .display-title em,
+  .accent {
+    @apply font-display font-normal normal-case italic;
+    letter-spacing: -0.005em;
+  }
+
+  /* Lien texte souligné animé, comme « GET IN TOUCH → » */
+  .link-line {
+    @apply relative inline-flex items-center gap-3 pb-2 text-[0.7rem] font-semibold tracking-[0.22em] text-espresso uppercase;
+  }
+  .link-line::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-left bg-current transition-transform duration-500 ease-(--ease-out-soft);
+  }
+  .link-line:hover::after {
+    transform: scaleX(0.35);
+  }
+  .link-line svg {
+    @apply transition-transform duration-500 ease-(--ease-out-soft);
+  }
+  .link-line:hover svg {
+    @apply translate-x-1.5;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[0.68rem] font-semibold tracking-[0.18em] text-stone uppercase;
+  }
+  .field {
+    @apply w-full border-0 border-b border-espresso/20 bg-transparent px-0 py-3 text-[0.95rem] text-ink transition-colors placeholder:text-stone/60 focus:border-espresso focus:ring-0 focus:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-danger;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs text-danger;
+  }
+
+  .img-zoom {
+    @apply transition-transform duration-[1400ms] ease-(--ease-out-soft) will-change-transform;
+  }
+  .group:hover .img-zoom {
+    transform: scale(1.045);
+  }
+
+  /* Contenu riche des articles */
+  .prose-article {
+    @apply max-w-none text-[1.05rem] leading-[1.85] text-ink/85;
+  }
+  .prose-article > * + * {
+    @apply mt-6;
+  }
+  .prose-article h2 {
+    @apply mt-14 text-3xl leading-tight font-medium sm:text-[2.1rem];
+  }
+  .prose-article h3 {
+    @apply mt-10 text-2xl font-medium;
+  }
+  .prose-article a {
+    @apply text-bronze-dark underline decoration-bronze/40 underline-offset-4 hover:decoration-bronze;
+  }
+  .prose-article ul,
+  .prose-article ol {
+    @apply space-y-2 pl-6;
+  }
+  .prose-article ul {
+    list-style: none;
+  }
+  .prose-article ul > li {
+    @apply relative;
+  }
+  .prose-article ul > li::before {
+    content: "";
+    @apply absolute top-[0.8em] -left-5 h-px w-2.5 bg-bronze;
+  }
+  .prose-article ol {
+    @apply list-decimal marker:text-bronze;
+  }
+  .prose-article blockquote {
+    @apply my-10 border-l border-bronze pl-6 font-display text-2xl leading-snug text-espresso italic sm:text-[1.75rem];
+  }
+  .prose-article blockquote p {
+    @apply m-0;
+  }
+  .prose-article img {
+    @apply my-10 h-auto w-full;
+  }
+  .prose-article strong {
+    @apply font-semibold text-espresso;
+  }
+  .prose-article hr {
+    @apply my-12 border-line;
+  }
+
+  /* Variante compacte (descriptions de services/projets) */
+  .prose-compact {
+    @apply text-base leading-[1.8] text-ink/80;
+  }
+  .prose-compact > * + * {
+    @apply mt-4;
+  }
+  .prose-compact h2,
+  .prose-compact h3 {
+    @apply mt-8 text-2xl;
+  }
+  .prose-compact ul {
+    @apply list-disc space-y-1 pl-5 marker:text-bronze;
+  }
+
+  /* ---------------- Administration ---------------- */
+  .admin-card {
+    @apply border border-line bg-white;
+  }
+  .admin-label {
+    @apply mb-1.5 block text-xs font-semibold text-ink/80;
+  }
+  .admin-hint {
+    @apply mt-1 text-xs text-stone;
+  }
+  .admin-input {
+    @apply w-full rounded-sm border border-espresso/15 bg-white px-3 py-2.5 text-sm text-ink transition-colors placeholder:text-stone/60 focus:border-espresso focus:outline-none;
+  }
+  .admin-input[aria-invalid="true"] {
+    @apply border-danger;
+  }
+  .admin-editor .ProseMirror {
+    @apply min-h-[320px] px-5 py-4 text-[0.95rem] leading-[1.75] text-ink/85 focus:outline-none;
+  }
+  .admin-editor .ProseMirror > * + * {
+    @apply mt-4;
+  }
+  .admin-editor .ProseMirror h2 {
+    @apply mt-8 text-2xl font-medium;
+  }
+  .admin-editor .ProseMirror h3 {
+    @apply mt-6 text-xl font-medium;
+  }
+  .admin-editor .ProseMirror ul {
+    @apply list-disc pl-6;
+  }
+  .admin-editor .ProseMirror ol {
+    @apply list-decimal pl-6;
+  }
+  .admin-editor .ProseMirror blockquote {
+    @apply border-l-2 border-bronze pl-4 font-display text-xl italic;
+  }
+  .admin-editor .ProseMirror a {
+    @apply text-bronze-dark underline;
+  }
+  .admin-editor .ProseMirror img {
+    @apply my-4 h-auto max-w-full;
+  }
+  .admin-editor .ProseMirror img.ProseMirror-selectednode {
+    @apply outline-2 outline-bronze;
+  }
+  .admin-editor .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-stone/60;
+  }
+}
+
+@utility btn-sm {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-3.5 py-2 text-xs font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility btn {
+  @apply relative inline-flex items-center justify-center gap-3 overflow-hidden px-7 py-3.5 text-[0.72rem] font-semibold tracking-[0.22em] uppercase transition-all duration-500 ease-(--ease-out-soft) select-none disabled:pointer-events-none disabled:opacity-50;
+  & svg {
+    @apply transition-transform duration-500 ease-(--ease-out-soft);
+  }
+  &:hover svg {
+    @apply translate-x-1;
+  }
+}
+@utility btn-primary {
+  @apply btn bg-espresso text-ivory hover:bg-ink active:scale-[0.98];
+}
+@utility btn-light {
+  @apply btn bg-ivory text-espresso hover:bg-white active:scale-[0.98];
+}
+@utility btn-outline {
+  @apply btn border border-espresso/70 text-espresso hover:bg-espresso hover:text-ivory active:scale-[0.98];
+}
+@utility btn-outline-light {
+  @apply btn border border-ivory/60 text-ivory hover:bg-ivory hover:text-espresso active:scale-[0.98];
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
