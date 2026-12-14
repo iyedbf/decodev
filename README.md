@@ -72,9 +72,11 @@ Sans Supabase Auth, un compte unique peut être défini avec `ADMIN_EMAIL` / `AD
 
 Recommandé : **Vercel** (ou tout hébergeur Node.js 20+).
 
-1. Importer le dépôt, renseigner les variables d'environnement de `.env.example`.
-2. `npm run build` est lancé automatiquement.
+1. Importer le dépôt, renseigner les variables d'environnement de `.env.example`. L'intégration **Supabase** du Marketplace Vercel crée la base et injecte automatiquement les clés.
+2. Le build Vercel (`vercel.json`) applique d'abord `supabase/schema.sql` via `POSTGRES_URL_NON_POOLING` (`scripts/migrate.mjs`, idempotent), puis lance `next build`.
 3. Ajouter le domaine, puis mettre à jour `NEXT_PUBLIC_SITE_URL`.
+
+Déploiement actuel : <https://decodev.vercel.app> (projet Vercel `decodev`, déployé à chaque push sur `main`).
 4. Déclarer `https://votre-domaine.tn/sitemap.xml` dans Google Search Console et créer/compléter la fiche **Google Business Profile** (SEO local).
 
 > **Important :** sur un hébergement *serverless* (Vercel, Netlify…), le disque n'est pas persistant : **Supabase est obligatoire en production**. Le stockage local JSON ne convient qu'au développement ou à un serveur Node classique avec disque persistant (`npm run build && npm start`, dossier `data/` sauvegardé).
@@ -124,4 +126,5 @@ scripts/               génération du logo, import Supabase
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Génération des types de routes + TypeScript |
 | `npm run seed:supabase` | Import du contenu de départ dans Supabase |
+| `npm run db:migrate` | Applique `supabase/schema.sql` sur la base Supabase |
 | `npm run brand` | Régénère le logo, les icônes et l'image Open Graph |
