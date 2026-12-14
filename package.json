@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "seed:supabase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/seed-supabase.mts",
+    "seed:supabase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local --env-file-if-exists=.env.production.local scripts/seed-supabase.mts",
     "brand": "node scripts/build-brand.mjs",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs"
+    "db:migrate": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.production.local scripts/migrate.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
