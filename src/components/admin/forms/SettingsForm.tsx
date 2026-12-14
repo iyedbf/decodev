@@ -130,7 +130,7 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
               <TextInput name="hero.titleAccent" label="Mot(s) en italique" defaultValue={s.hero.titleAccent} error={error("hero.titleAccent")} />
             </div>
             <TextArea name="hero.subtitle" label="Texte d'introduction" rows={3} maxLength={400} counter defaultValue={s.hero.subtitle} error={error("hero.subtitle")} />
-            <ImageField name="hero.image" label="Image de fond" required aspect="aspect-[21/9]" defaultValue={s.hero.image} error={error("hero.image")} />
+            <GalleryField name="hero.images" label="Images de fond (diaporama, défilement automatique)" max={6} defaultValue={s.hero.images} error={error("hero.images")} />
           </FormSection>
           <div className="mt-6">
             <FormSection title="« Pourquoi nous choisir »" description="Les engagements affichés sur l'accueil. Ne mentionnez que des éléments vérifiables.">

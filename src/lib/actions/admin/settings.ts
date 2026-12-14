@@ -43,7 +43,7 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
       title: str(fd, "hero.title"),
       titleAccent: str(fd, "hero.titleAccent"),
       subtitle: str(fd, "hero.subtitle"),
-      image: str(fd, "hero.image"),
+      images: json<string[]>(fd, "hero.images", []),
     },
     about: {
       intro: str(fd, "about.intro"),

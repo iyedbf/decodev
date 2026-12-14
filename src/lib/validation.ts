@@ -162,7 +162,7 @@ export const settingsSchema = z.object({
     title: text(2, 80, "Le titre principal"),
     titleAccent: optionalText(80),
     subtitle: optionalText(400),
-    image: imageUrl.refine((v) => v !== "", "Image de bannière requise."),
+    images: z.array(imageUrl.refine((v) => v !== "", "Image invalide.")).min(1, "Ajoutez au moins une image de fond.").max(6),
   }),
   about: z.object({
     intro: optionalText(1500),

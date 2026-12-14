@@ -37,7 +37,7 @@ export const seedSettings: SiteSettings = {
     titleAccent: "révéler votre identité",
     subtitle:
       "De la décoration intérieure aux enseignes et façades de boutiques, Décor et Développement accompagne particuliers et professionnels en Tunisie dans la mise en valeur de leurs lieux.",
-    image: img("hero/salon-beige"),
+    images: [img("hero/salon-signature"), img("hero/facade-decor-dev"), img("hero/salon-beige")],
   },
   about: {
     intro:

@@ -145,7 +145,8 @@ export interface SiteSettings {
     title: string;
     titleAccent: string;
     subtitle: string;
-    image: string;
+    /** Diaporama de fond de la bannière d'accueil (défilement automatique). */
+    images: string[];
   };
   about: {
     intro: string;

@@ -60,11 +60,14 @@ async function writeDb(db: Database): Promise<void> {
 
 export function mergeSettings(partial: Partial<SiteSettings> | undefined): SiteSettings {
   const p = partial ?? {};
+  // Ancien format : une seule image de fond (« image ») avant le diaporama (« images »).
+  const hero: SiteSettings["hero"] & { image?: string } = { ...seedSettings.hero, ...(p.hero ?? {}) };
+  delete hero.image;
   return {
     ...seedSettings,
     ...p,
     social: { ...seedSettings.social, ...(p.social ?? {}) },
-    hero: { ...seedSettings.hero, ...(p.hero ?? {}) },
+    hero,
     about: { ...seedSettings.about, ...(p.about ?? {}) },
     whyUs: p.whyUs ?? seedSettings.whyUs,
   };
