@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "seed:supabase": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file-if-exists=.env.local scripts/seed-supabase.mts",
-    "brand": "node scripts/build-brand.mjs"
+    "brand": "node scripts/build-brand.mjs",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -39,6 +40,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "opentype.js": "^2.0.1",
+    "postgres": "^4.3.0",
     "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
